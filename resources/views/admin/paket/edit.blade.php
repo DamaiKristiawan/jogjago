@@ -39,12 +39,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wider">Durasi</label>
-                        <select name="durasi"
-                                class="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition bg-white">
-                            <option value="1 Hari"         {{ old('durasi', $paket->durasi) == '1 Hari' ? 'selected' : '' }}>1 Hari</option>
-                            <option value="2 Hari 1 Malam" {{ old('durasi', $paket->durasi) == '2 Hari 1 Malam' ? 'selected' : '' }}>2 Hari 1 Malam</option>
-                            <option value="3 Hari 2 Malam" {{ old('durasi', $paket->durasi) == '3 Hari 2 Malam' ? 'selected' : '' }}>3 Hari 2 Malam</option>
-                        </select>
+                        <input type="text" name="durasi" value="{{ old('durasi', $paket->durasi) }}"
+                            class="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition"
+                            placeholder="Contoh: 1 Hari, 2 Hari 1 Malam, dll">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wider">Status</label>

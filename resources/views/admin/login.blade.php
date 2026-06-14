@@ -15,33 +15,77 @@
         body {
             font-family: 'Poppins', sans-serif;
             -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0284C7;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Background sama dengan hero landing page */
-        .bg-hero {
-            background-color: #0284C7;
+        /* Background pola grid */
+        body::before {
+            content: '';
+            position: absolute; inset: 0;
             background-image: repeating-linear-gradient(
                 45deg,
                 rgba(255,255,255,0.03) 0,
                 rgba(255,255,255,0.03) 1px,
-                transparent 0,
-                transparent 50%
+                transparent 0, transparent 50%
             );
             background-size: 30px 30px;
+            z-index: 0;
         }
 
-        /* Garis gradien atas — sama dengan navbar landing page */
-        .top-line {
-            height: 4px;
-            background: linear-gradient(90deg, #0284C7, #38BDF8, #F97316);
+        /* Logo JogJAGO transparan di background */
+        .bg-logo {
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 520px;
+            height: 520px;
+            object-fit: contain;
+            opacity: 0.06;
+            filter: brightness(0) invert(1);
+            z-index: 0;
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+
+        /* Logo kedua di kiri atas */
+        .bg-logo-2 {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+            opacity: 0.04;
+            filter: brightness(0) invert(1);
+            z-index: 0;
+            pointer-events: none;
+            transform: rotate(15deg);
         }
 
         /* Card */
         .login-card {
+            position: relative;
+            z-index: 10;
             background: white;
             border-radius: 1.5rem;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 420px;
             overflow: hidden;
+            margin: 1rem;
+        }
+
+        /* Garis gradien atas card */
+        .card-top-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #0284C7, #38BDF8, #F97316);
+            border-radius: 1.5rem 1.5rem 0 0;
         }
 
         /* Input */
@@ -53,9 +97,9 @@
             font-family: 'Poppins', sans-serif;
             font-size: 0.875rem;
             color: #1E293B;
+            background: #F8FAFC;
             transition: border-color 0.2s, box-shadow 0.2s;
             outline: none;
-            background: #F8FAFC;
         }
         .login-input:focus {
             border-color: #0284C7;
@@ -64,7 +108,7 @@
         }
         .login-input::placeholder { color: #94A3B8; }
 
-        /* Tombol submit — sama dengan tombol CTA landing page */
+        /* Tombol */
         .btn-login {
             width: 100%;
             background: #F97316;
@@ -110,116 +154,105 @@
     </style>
 </head>
 
-<body class="min-h-screen bg-hero flex items-center justify-center p-4 relative overflow-hidden">
+<body>
+    {{-- Logo transparan background kanan bawah --}}
+    <img src="{{ asset('images/logo.png') }}" class="bg-logo" alt="">
 
-    {{-- Lingkaran dekorasi background --}}
-    <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full opacity-10"
-         style="background:radial-gradient(circle, white, transparent)"></div>
-    <div class="absolute -bottom-32 -right-32 w-96 h-96 rounded-full opacity-10"
-         style="background:radial-gradient(circle, #F97316, transparent)"></div>
+    {{-- Logo transparan background kiri atas --}}
+    <img src="{{ asset('images/logo.png') }}" class="bg-logo-2" alt="">
 
-    <div class="w-full max-w-md">
+    {{-- Card Login --}}
+    <div class="login-card">
 
-        {{-- Logo di atas card --}}
-        <div class="text-center mb-6 fade-1">
-            <div class="inline-flex items-center justify-center bg-white/15 backdrop-blur px-5 py-2.5 rounded-full gap-3 border border-white/20">
-                <img src="{{ asset('images/logo.png') }}" alt="JogJAGO"
-                     class="h-8 w-auto object-contain"
-                     onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                <span class="text-white font-bold text-lg hidden">JogJAGO</span>
-                <span class="text-white/60 text-xs font-medium tracking-widest uppercase">Admin Panel</span>
+        {{-- Garis atas --}}
+        <div class="card-top-bar"></div>
+
+        <div class="p-8">
+
+            {{-- Logo + Heading --}}
+            <div class="text-center mb-8 fade-1">
+                {{-- Logo JogJAGO --}}
+                <div class="flex justify-center mb-4">
+                    <img src="{{ asset('images/logo.png') }}"
+                         alt="JogJAGO"
+                         class="h-16 w-auto object-contain">
+                </div>
+                <h1 class="text-2xl font-bold text-slate-800">Selamat Datang!</h1>
+                <p class="text-slate-400 text-sm mt-1">Masuk untuk mengelola pemesanan dan paket wisata</p>
             </div>
-        </div>
 
-        {{-- Card --}}
-        <div class="login-card fade-2">
+            {{-- Error --}}
+            @if($errors->any())
+            <div class="mb-5 px-4 py-3 rounded-xl flex items-center gap-2 text-sm fade-1"
+                 style="background:#FEF2F2;border:1.5px solid #FECACA;color:#DC2626">
+                <i class="fas fa-exclamation-circle flex-shrink-0"></i>
+                <span>{{ $errors->first() }}</span>
+            </div>
+            @endif
 
-            {{-- Garis warna atas --}}
-            <div class="top-line"></div>
+            {{-- Form --}}
+            <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-5">
+                @csrf
 
-            <div class="p-8">
-
-                {{-- Heading --}}
-                <div class="text-center mb-8 fade-3">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4"
-                         style="background:linear-gradient(135deg,#0284C7,#0EA5E9)">
-                        <i class="fas fa-shield-alt text-white text-xl"></i>
-                    </div>
-                    <h1 class="text-2xl font-bold text-slate-800">Selamat Datang!</h1>
-                    <p class="text-slate-400 text-sm mt-1">Masuk ke panel admin JogJAGO</p>
-                </div>
-
-                {{-- Error --}}
-                @if($errors->any())
-                <div class="mb-5 px-4 py-3 rounded-xl flex items-center gap-2 text-sm"
-                     style="background:#FEF2F2;border:1.5px solid #FECACA;color:#DC2626">
-                    <i class="fas fa-exclamation-circle flex-shrink-0"></i>
-                    <span>{{ $errors->first() }}</span>
-                </div>
-                @endif
-
-                {{-- Form --}}
-                <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-5">
-                    @csrf
-
-                    {{-- Email --}}
-                    <div class="fade-4">
-                        <label class="block text-xs font-bold text-slate-600 mb-2 tracking-wider uppercase">
-                            Email
-                        </label>
-                        <div class="relative">
-                            <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                                <i class="fas fa-envelope text-sm text-slate-400"></i>
-                            </div>
-                            <input type="email" name="email" id="email"
-                                   value="{{ old('email') }}"
-                                   required autofocus
-                                   class="login-input"
-                                   placeholder="admin@jogjago.com">
+                {{-- Email --}}
+                <div class="fade-2">
+                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">
+                        Email
+                    </label>
+                    <div class="relative">
+                        <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            <i class="fas fa-envelope text-sm text-slate-400"></i>
                         </div>
+                        <input type="email" name="email" id="email"
+                               value="{{ old('email') }}"
+                               required autofocus
+                               class="login-input"
+                               placeholder="admin@jogjago.com">
                     </div>
-
-                    {{-- Password --}}
-                    <div class="fade-4">
-                        <label class="block text-xs font-bold text-slate-600 mb-2 tracking-wider uppercase">
-                            Password
-                        </label>
-                        <div class="relative">
-                            <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
-                                <i class="fas fa-lock text-sm text-slate-400"></i>
-                            </div>
-                            <input type="password" name="password" id="password"
-                                   required
-                                   class="login-input pr-10"
-                                   placeholder="••••••••">
-                            <span class="toggle-pw" onclick="togglePassword()">
-                                <i class="fas fa-eye" id="eyeIcon"></i>
-                            </span>
-                        </div>
-                    </div>
-
-                    {{-- Submit --}}
-                    <div class="fade-5 pt-2">
-                        <button type="submit" class="btn-login">
-                            <i class="fas fa-sign-in-alt mr-2"></i> Masuk ke Dashboard
-                        </button>
-                    </div>
-                </form>
-
-                {{-- Back to landing page --}}
-                <div class="text-center mt-6 fade-5">
-                    <a href="{{ route('home') }}"
-                       class="text-xs text-slate-400 hover:text-blue-500 transition-colors">
-                        <i class="fas fa-arrow-left mr-1"></i> Kembali ke Landing Page
-                    </a>
                 </div>
+
+                {{-- Password --}}
+                <div class="fade-3">
+                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wider">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+                            <i class="fas fa-lock text-sm text-slate-400"></i>
+                        </div>
+                        <input type="password" name="password" id="password"
+                               required
+                               class="login-input pr-10"
+                               placeholder="••••••••">
+                        <span class="toggle-pw" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="eyeIcon"></i>
+                        </span>
+                    </div>
+                </div>
+
+                {{-- Submit --}}
+                <div class="fade-4 pt-2">
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Masuk ke Dashboard
+                    </button>
+                </div>
+            </form>
+
+            {{-- Back to landing --}}
+            <div class="text-center mt-6 fade-5">
+                <a href="{{ route('home') }}"
+                   class="text-xs text-slate-400 hover:text-blue-500 transition-colors">
+                    <i class="fas fa-arrow-left mr-1"></i> Kembali ke Landing Page
+                </a>
             </div>
         </div>
 
         {{-- Footer --}}
-        <p class="text-center text-white/30 text-xs mt-6 fade-5">
-            © {{ date('Y') }} JogJAGO Travel. All rights reserved.
-        </p>
+        <div class="pb-5 text-center fade-5">
+            <p class="text-xs text-slate-300">
+                © {{ date('Y') }} JogJAGO Travel. All rights reserved.
+            </p>
+        </div>
     </div>
 
     <script>

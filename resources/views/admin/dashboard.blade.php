@@ -62,7 +62,7 @@
     <div class="flex items-center justify-between">
         <div>
             <p class="text-white/70 text-xs font-semibold uppercase tracking-wider mb-1">
-                Total Revenue (Confirmed)
+                Total Revenue
             </p>
             <p class="text-white font-bold text-3xl">
                 Rp {{ number_format($data['total_revenue'], 0, ',', '.') }}

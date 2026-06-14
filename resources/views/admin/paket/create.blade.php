@@ -23,7 +23,7 @@
                     </label>
                     <input type="text" name="nama" value="{{ old('nama') }}"
                            class="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition"
-                           placeholder="Contoh: Paket 1: Pesona Laut Kidul">
+                           placeholder="Contoh: Pesona Laut Kidul">
                     @error('nama')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
 
@@ -42,12 +42,9 @@
                         <label class="block text-xs font-bold text-slate-600 mb-1.5 uppercase tracking-wider">
                             Durasi <span class="text-red-500">*</span>
                         </label>
-                        <select name="durasi"
-                                class="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition bg-white">
-                            <option value="1 Hari"          {{ old('durasi') == '1 Hari' ? 'selected' : '' }}>1 Hari</option>
-                            <option value="2 Hari 1 Malam"  {{ old('durasi') == '2 Hari 1 Malam' ? 'selected' : '' }}>2 Hari 1 Malam</option>
-                            <option value="3 Hari 2 Malam"  {{ old('durasi') == '3 Hari 2 Malam' ? 'selected' : '' }}>3 Hari 2 Malam</option>
-                        </select>
+                        <input type="text" name="durasi" value="{{ old('durasi') }}"
+                            class="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:border-blue-500 focus:outline-none transition"
+                            placeholder="Contoh: 1 Hari, 2 Hari 1 Malam, dll">
                         @error('durasi')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 

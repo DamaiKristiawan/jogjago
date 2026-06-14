@@ -15,7 +15,7 @@ class DashboardController extends Controller
             'pending'       => Booking::where('status', 'pending')->count(),
             'verifikasi'    => Booking::where('status', 'verifikasi')->count(),
             'confirmed'     => Booking::where('status', 'confirmed')->count(),
-            'total_revenue' => Booking::where('status', 'confirmed')->sum('total_harga'),
+            'total_revenue' => Booking::whereIn('status', ['confirmed', 'done'])->sum('total_harga'),
             'total_paket'   => PaketWisata::count(),
         ];
 

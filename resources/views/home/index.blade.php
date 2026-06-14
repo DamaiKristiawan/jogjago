@@ -121,7 +121,7 @@
 
         <div class="text-center mb-6 md:mb-10">
             <span class="text-accent font-bold text-xs md:text-sm tracking-widest uppercase block mb-2">Glory Transport Jogja</span>
-            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">Pilihan Paket Wisata 1 Hari</h2>
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-4">Pilihan Paket Wisata</h2>
             <div class="h-1 w-16 bg-accent mx-auto mb-4"></div>
             <div class="inline-flex items-center justify-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-200 text-gray-500 text-xs sm:text-sm mt-2">
                 <i class="fas fa-hand-pointer text-accent animate-bounce"></i>
